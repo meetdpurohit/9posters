@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9POSTERS | Portfolio</title>
+  <meta name="description" content="Portfolio website of 9POSTERS. Small studio. Big obsession with good design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Page Loader Overlay -->
+  <div id="page-loader">
+    <img src="/public/9posters logo icon/9Posters.png" alt="Loading..." class="loader-logo">
+    <div class="loader-text">9POSTERS</div>
+  </div>
+
+  <!-- Custom Cursor Tag -->
+  <div id="cursor-tag" class="cursor-tag">SCROLL / DRAG</div>
+
+  <!-- Mobile Interaction Hint -->
+  <div id="mobile-hint" class="mobile-hint">
+    <div class="hint-circle">
+      <span>SCROLL / DRAG</span>
+    </div>
+  </div>
+
+
+  <!-- Homepage View (Infinite Draggable Canvas) -->
+  <div id="homepage-view" class="view active-view">
+    <div class="canvas-viewport" id="canvas-viewport">
+      <div class="canvas-container" id="canvas-container">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio View -->
+  <div id="studio-view" class="view">
+    <div class="studio-content">
+      <header class="studio-hero">
+        <h1 class="hero-title">
+          <span class="title-line-1">SMALL STUDIO.</span>
+          <span class="title-line-2">BIG OBSESSION</span>
+          <span class="title-line-3">WITH GOOD DESIGN.</span>
+        </h1>
+        <p class="studio-desc">
+          WE CREATE IDENTITIES, WEBSITES AND VISUAL EXPERIENCES THAT HELP BRANDS BECOME MEMORABLE. CURIOSITY DRIVES OUR PROCESS. POSTERS TAUGHT US TO EXPERIMENT, SIMPLIFY AND COMMUNICATE WITH INTENTION. EVERY PROJECT IS AN OPPORTUNITY TO MAKE SOMETHING WORTH REMEMBERING.
+        </p>
+      </header>
+
+      <section class="studio-clients">
+        <div class="clients-layout">
+          <h2 class="clients-title">Clients</h2>
+          <p class="clients-desc">WORKING WITH STARTUPS, FOUNDERS AND GROWING BRANDS THAT CARE ABOUT THOUGHTFUL DESIGN.</p>
+        </div>
+        <div class="marquee-container">
+          <div class="marquee-track">
+            <div class="marquee-content">
+              <img src="/public/client logos/CanvasPeople.png" alt="Canvas People">
+              <img src="/public/client logos/Reva.png" alt="Reva">
+              <img src="/public/client logos/Mojcabs.png" alt="Mojcabs">
+              <img src="/public/client logos/Carvew.png" alt="Carvew">
+              <img src="/public/client logos/CabCircle.png" alt="Cab Circle">
+              <img src="/public/client logos/Gearage.png" alt="Gearage">
+              <img src="/public/client logos/Prasang.png" alt="Prasang">
+              <img src="/public/client logos/Tsg Solutions.png" alt="Tsg Solutions">
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+              <img src="/public/client logos/CanvasPeople.png" alt="Canvas People">
+              <img src="/public/client logos/Reva.png" alt="Reva">
+              <img src="/public/client logos/Mojcabs.png" alt="Mojcabs">
+              <img src="/public/client logos/Carvew.png" alt="Carvew">
+              <img src="/public/client logos/CabCircle.png" alt="Cab Circle">
+              <img src="/public/client logos/Gearage.png" alt="Gearage">
+              <img src="/public/client logos/Prasang.png" alt="Prasang">
+              <img src="/public/client logos/Tsg Solutions.png" alt="Tsg Solutions">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="studio-info">
+        <div class="info-column">
+          <h2 class="column-title">What We Do</h2>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>ART DIRECTION</span>
+                <span class="accordion-icon">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 2.5L4 5.5L7 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="accordion-content">
+                <p>Shaping ideas into cohesive visual stories and meaningful experiences.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>DIGITAL DESIGN</span>
+                <span class="accordion-icon">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 2.5L4 5.5L7 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="accordion-content">
+                <p>Creating thoughtful digital experiences that balance beauty and functionality.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>EDITORIAL DESIGN</span>
+                <span class="accordion-icon">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 2.5L4 5.5L7 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="accordion-content">
+                <p>Designing publications and layouts where content and typography work together.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>GRAPHIC DESIGN</span>
+                <span class="accordion-icon">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 2.5L4 5.5L7 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="accordion-content">
+                <p>Turning ideas into clear, engaging and memorable visual communication.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>VISUAL LANGUAGE</span>
+                <span class="accordion-icon">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 2.5L4 5.5L7 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="accordion-content">
+                <p>Building distinctive visual systems that give brands their own voice.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>MOTION DESIGN</span>
+                <span class="accordion-icon">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 2.5L4 5.5L7 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="accordion-content">
+                <p>Bringing ideas to life through movement, rhythm and interaction.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>USER EXPERIENCE</span>
+                <span class="accordion-icon">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 2.5L4 5.5L7 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="accordion-content">
+                <p>Designing intuitive journeys that feel simple, useful and human.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">
+                <span>USER INTERFACE</span>
+                <span class="accordion-icon">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 2.5L4 5.5L7 2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="accordion-content">
+                <p>Crafting interfaces that are clear, functional and visually refined.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-column get-in-touch-column">
+          <h2 class="column-title">Get in touch</h2>
+          <ul class="column-list">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener">LINKEDIN</a></li>
+            <li><a href="https://behance.net" target="_blank" rel="noopener">BEHANCE</a></li>
+            <li><a href="https://dribbble.com" target="_blank" rel="noopener">DRIBBBLE</a></li>
+            <li><a href="https://x.com" target="_blank" rel="noopener">TWITTER / X</a></li>
+            <li><a href="mailto:hello@9posters.com">EMAIL</a></li>
+          </ul>
+        </div>
+        <div class="info-column copyright-column">
+          <h2 class="column-title">&nbsp;</h2>
+          <div class="column-content">
+            <p class="copyright-pitch" style="font-size: 11px; line-height: 2.4; letter-spacing: 0.08em; color: #666666; text-transform: uppercase; margin: 0;">
+              © 2026 9posters.<br>
+              All rights reserved.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Floating Navigation Component -->
+  <nav class="floating-nav" id="floating-nav">
+    <!-- Closed State Content -->
+    <div class="nav-closed" id="nav-closed">
+      <a href="#" class="nav-brand">9POSTERS</a>
+      <button class="nav-toggle-btn" id="nav-open-btn" aria-label="Open Menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Open State Content -->
+    <div class="nav-open" id="nav-open" style="display: none;">
+      <img src="/public/9posters logo icon/9Posters.png" class="nav-logo-icon" alt="9POSTERS Icon">
+      <ul class="nav-menu">
+        <li><a href="#" class="nav-link" data-target="studio">STUDIO</a></li>
+        <li><a href="#" class="nav-link" data-target="work">WORK</a></li>
+        <li><a href="#" class="nav-link" data-target="articles">ARTICLES</a></li>
+        <li><a href="#" class="nav-link" data-target="contact">CONTACT</a></li>
+      </ul>
+      <div class="nav-socials">
+        <div class="social-row">
+          <a href="https://instagram.com" target="_blank" rel="noopener">INSTAGRAM</a>
+          <span class="social-sep">/</span>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">LINKEDIN</a>
+        </div>
+        <div class="social-row">
+          <a href="https://behance.net" target="_blank" rel="noopener">BEHANCE</a>
+          <span class="social-sep">/</span>
+          <a href="https://x.com" target="_blank" rel="noopener">X</a>
+          <span class="social-sep">/</span>
+          <a href="https://dribbble.com" target="_blank" rel="noopener">DRIBBBLE</a>
+        </div>
+      </div>
+      <div class="nav-bottom">
+        <a href="#" class="nav-brand">9POSTERS</a>
+        <button class="nav-close-btn" id="nav-close-btn" aria-label="Close Menu">
+          <svg class="close-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1L11 11M1 11L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-overlay" id="lightbox-overlay"></div>
+    
+    <div class="lightbox-card" id="lightbox-card">
+      <button class="lightbox-close-btn" id="lightbox-close-btn" aria-label="Close Fullscreen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 6L18 18M6 18L18 6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="lightbox-slider-container" id="lightbox-slider-container">
+        <div class="lightbox-slider-track" id="lightbox-slider-track">
+          <div class="lightbox-slide">
+            <img class="lightbox-slide-img" id="lightbox-img-1" src="" alt="Poster Mockup">
+          </div>
+          <div class="lightbox-slide">
+            <img class="lightbox-slide-img" id="lightbox-img-2" src="" alt="Poster Artwork">
+          </div>
+        </div>
+      </div>
+
+      <div class="lightbox-footer">
+        <div class="lightbox-desc" id="lightbox-desc"></div>
+        <img class="lightbox-footer-logo" src="/public/9posters logo icon/9Posters.png" alt="9POSTERS">
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
