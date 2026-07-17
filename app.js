@@ -1,18 +1,74 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Set initial body state for homepage canvas view
-  document.body.style.overflow = 'hidden';
-  document.body.style.height = '100vh';
+  // Parse hash route to set initial view and determine loader presence
+  const currentHash = window.location.hash || '#/';
+  const isHomepage = currentHash === '#/' || currentHash === '';
   
-  // Handle Page Loader Fade Out (5s)
+  if (isHomepage || currentHash.startsWith('#contact')) {
+    document.body.style.overflow = 'hidden';
+    document.body.style.height = '100vh';
+  } else {
+    document.body.style.overflow = 'auto';
+    document.body.style.height = 'auto';
+  }
+
+  // Handle Page Loader Behavior
   const loader = document.getElementById('page-loader');
-  if (loader) {
-    setTimeout(() => {
+  
+  const fadeOutLoader = () => {
+    if (loader && !loader.classList.contains('fade-out')) {
       loader.classList.add('fade-out');
       initMobileHint();
       setTimeout(() => {
         loader.style.display = 'none';
       }, 600);
-    }, 5000);
+    } else {
+      initMobileHint();
+    }
+  };
+
+  if (loader) {
+    if (isHomepage) {
+      // Loader only appears on homepage; preload the 9 posters (18 images total)
+      const posterAssets = [];
+      for (let i = 1; i <= 9; i++) {
+        posterAssets.push(`/public/posters b&w/Poster ${i}.png`);
+        posterAssets.push(`/public/posters hover and preview/Poster ${i}.png`);
+      }
+      
+      let loadedCount = 0;
+      const totalAssets = posterAssets.length;
+      let minLoaderTimerDone = false;
+      let allAssetsLoaded = false;
+      
+      // Ensure loader displays for at least 1.2s to show rotation animation
+      setTimeout(() => {
+        minLoaderTimerDone = true;
+        if (allAssetsLoaded) {
+          fadeOutLoader();
+        }
+      }, 1200);
+
+      const checkAssetsLoaded = () => {
+        loadedCount++;
+        if (loadedCount >= totalAssets) {
+          allAssetsLoaded = true;
+          if (minLoaderTimerDone) {
+            fadeOutLoader();
+          }
+        }
+      };
+
+      posterAssets.forEach(src => {
+        const img = new Image();
+        img.onload = checkAssetsLoaded;
+        img.onerror = checkAssetsLoaded;
+        img.src = src;
+      });
+    } else {
+      // Bypassing homepage; hide loader immediately
+      loader.style.display = 'none';
+      initMobileHint();
+    }
   } else {
     initMobileHint();
   }
@@ -22,20 +78,33 @@ document.addEventListener('DOMContentLoaded', () => {
   let hasInteracted = false;
   
   if (cursorTag) {
+    const startHash = window.location.hash || '#/';
+    if (startHash !== '#/' && startHash !== '') {
+      cursorTag.style.opacity = '0';
+      cursorTag.style.display = 'none';
+    }
+
     window.addEventListener('mousemove', (e) => {
       if (hasInteracted) return;
       
-      // Show tag once cursor moves
+      const currentHash = window.location.hash || '#/';
+      const isHomepage = currentHash === '#/' || currentHash === '';
+      
+      if (!isHomepage) {
+        cursorTag.style.opacity = '0';
+        cursorTag.style.display = 'none';
+        return;
+      }
+      
+      cursorTag.style.display = 'flex';
       if (cursorTag.style.opacity === '0' || !cursorTag.style.opacity) {
         cursorTag.style.opacity = '1';
       }
       
-      // Position tag above mouse coordinates
       cursorTag.style.left = `${e.clientX}px`;
       cursorTag.style.top = `${e.clientY}px`;
     });
     
-    // Function to dismiss tag upon interaction
     const dismissTag = () => {
       if (!hasInteracted) {
         hasInteracted = true;
@@ -44,7 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
           cursorTag.remove();
         }, 300);
         
-        // Remove event listeners
         window.removeEventListener('mousedown', dismissTag);
         window.removeEventListener('wheel', dismissTag);
         window.removeEventListener('touchstart', dismissTag);
@@ -60,6 +128,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initInfiniteCanvas();
   initLightbox();
   initAccordions();
+  initCascadeText();
+  initContactClipboard();
+  initScrollAnimations();
 });
 
 // --- ROUTING / VIEW NAVIGATION ---
@@ -73,26 +144,26 @@ function initNavigation() {
   
   const homepageView = document.getElementById('homepage-view');
   const studioView = document.getElementById('studio-view');
+  const workView = document.getElementById('work-view');
+  const contactOverlay = document.getElementById('contact-overlay');
 
-  // Toggle open
+  // Toggle open menu
   openBtn.addEventListener('click', () => {
     navClosed.style.display = 'none';
     navOpen.style.display = 'flex';
-    nav.style.height = 'auto'; // Let it auto-expand
+    nav.style.height = 'auto';
     const height = nav.scrollHeight;
-    nav.style.height = '52px'; // start from closed height
-    // Force reflow
-    nav.offsetHeight;
+    nav.style.height = '52px';
+    nav.offsetHeight; // force reflow
     nav.style.height = `${height}px`;
   });
 
-  // Toggle close
+  // Toggle close menu
   const closeMenu = () => {
     nav.style.height = `${nav.scrollHeight}px`;
     nav.offsetHeight; // force reflow
     nav.style.height = '52px';
     
-    // Switch content display after height animation
     setTimeout(() => {
       if (nav.style.height === '52px') {
         navOpen.style.display = 'none';
@@ -101,63 +172,99 @@ function initNavigation() {
     }, 350);
   };
 
+  const hideContactOverlay = () => {
+    if (contactOverlay && contactOverlay.classList.contains('active')) {
+      contactOverlay.classList.remove('active');
+      setTimeout(() => {
+        if (!contactOverlay.classList.contains('active')) {
+          contactOverlay.style.display = 'none';
+        }
+      }, 400);
+    }
+  };
+
   closeBtn.addEventListener('click', closeMenu);
 
-  // Brand click (return to homepage)
+  // Hash Routing Logic Handler
+  const handleRouting = () => {
+    const hash = window.location.hash || '#/';
+    
+    // Default resets
+    hideContactOverlay();
+    nav.classList.remove('studio-nav-theme');
+    navLinks.forEach(l => l.classList.remove('active-link'));
+
+    if (hash.startsWith('#work')) {
+      homepageView.classList.remove('active-view');
+      studioView.classList.remove('active-view');
+      workView.classList.add('active-view');
+      document.body.style.overflow = 'auto';
+      document.body.style.height = 'auto';
+      window.scrollTo(0, 0);
+
+      const link = Array.from(navLinks).find(l => l.getAttribute('data-target') === 'work');
+      if (link) link.classList.add('active-link');
+    } else if (hash.startsWith('#studio')) {
+      homepageView.classList.remove('active-view');
+      workView.classList.remove('active-view');
+      studioView.classList.add('active-view');
+      nav.classList.add('studio-nav-theme');
+      document.body.style.overflow = 'auto';
+      document.body.style.height = 'auto';
+      window.scrollTo(0, 0);
+
+      const link = Array.from(navLinks).find(l => l.getAttribute('data-target') === 'studio');
+      if (link) link.classList.add('active-link');
+    } else if (hash.startsWith('#contact')) {
+      studioView.classList.remove('active-view');
+      workView.classList.remove('active-view');
+      homepageView.classList.add('active-view');
+      document.body.style.overflow = 'hidden';
+      document.body.style.height = '100vh';
+      window.dispatchEvent(new Event('resize'));
+
+      if (contactOverlay) {
+        contactOverlay.style.display = 'flex';
+        contactOverlay.offsetHeight; // force reflow
+        contactOverlay.classList.add('active');
+      }
+
+      const link = Array.from(navLinks).find(l => l.getAttribute('data-target') === 'contact');
+      if (link) link.classList.add('active-link');
+    } else {
+      // Default / Homepage canvas view
+      studioView.classList.remove('active-view');
+      workView.classList.remove('active-view');
+      homepageView.classList.add('active-view');
+      document.body.style.overflow = 'hidden';
+      document.body.style.height = '100vh';
+      window.dispatchEvent(new Event('resize'));
+    }
+  };
+
+  // Listen for browser navigation changes
+  window.addEventListener('hashchange', handleRouting);
+  // Run once initially to load the parsed route
+  handleRouting();
+
+  // Brand click (return to homepage hash)
   const navBrands = document.querySelectorAll('.nav-brand');
   navBrands.forEach(brand => {
     brand.addEventListener('click', (e) => {
       e.preventDefault();
-      
-      // Close menu if it is open
       if (navOpen.style.display === 'flex') {
         closeMenu();
       }
-
-      // Reset active link styling to highlight WORK
-      navLinks.forEach(l => l.classList.remove('active-link'));
-      const workLink = Array.from(navLinks).find(link => link.getAttribute('data-target') === 'work');
-      if (workLink) {
-        workLink.classList.add('active-link');
-      }
-
-      // Switch view back to homepage
-      studioView.classList.remove('active-view');
-      homepageView.classList.add('active-view');
-      document.body.style.overflow = 'hidden';
-      document.body.style.height = '100vh';
-      
-      // Trigger canvas resize recalculation
-      window.dispatchEvent(new Event('resize'));
+      window.location.hash = '#/';
     });
   });
 
-  // Link navigation
+  // Link navigation clicks
   navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const target = link.getAttribute('data-target');
-      
-      navLinks.forEach(l => l.classList.remove('active-link'));
-      link.classList.add('active-link');
-
-      if (target === 'work') {
-        studioView.classList.remove('active-view');
-        homepageView.classList.add('active-view');
-        document.body.style.overflow = 'hidden';
-        document.body.style.height = '100vh';
-        // Trigger window resize to adjust canvas size
-        window.dispatchEvent(new Event('resize'));
-      } else if (target === 'studio') {
-        homepageView.classList.remove('active-view');
-        studioView.classList.add('active-view');
-        document.body.style.overflow = 'auto';
-        document.body.style.height = 'auto';
-      } else {
-        // Other links (ARTICLES, PLAY, CONTACT) can just go to homepage/studio as mockup
-        alert(`${target.toUpperCase()} page placeholder. Navigate to WORK or STUDIO.`);
-      }
-      
+      window.location.hash = target;
       closeMenu();
     });
   });
@@ -406,6 +513,7 @@ function initLightbox() {
   const desc = document.getElementById('lightbox-desc');
   const sliderContainer = document.getElementById('lightbox-slider-container');
   const sliderTrack = document.getElementById('lightbox-slider-track');
+  const swipeHint = document.getElementById('lightbox-swipe-hint');
 
   // 9POSTERS descriptions
   const posterDescriptions = [
@@ -426,10 +534,12 @@ function initLightbox() {
     sliderTrack.style.transition = 'none';
     sliderTrack.style.transform = 'translate3d(0%, 0, 0)';
     
-    // Trigger onboarding swipe-peek animation
-    sliderTrack.classList.remove('hint-active');
-    sliderTrack.offsetHeight; // force reflow
-    sliderTrack.classList.add('hint-active');
+    // Trigger swipe hint overlay animation
+    if (swipeHint) {
+      swipeHint.classList.remove('hint-active');
+      swipeHint.offsetHeight; // force reflow
+      swipeHint.classList.add('hint-active');
+    }
     
     // Set content
     img1.src = `/public/posters hover and preview/Poster ${posterNum}-1.png`;
@@ -441,17 +551,21 @@ function initLightbox() {
     document.body.style.overflow = 'hidden'; // Lock body scrolling
 
     // Remove hint-active class on user interaction or after animation duration
-    const removeHint = () => {
-      sliderTrack.classList.remove('hint-active');
-      sliderTrack.removeEventListener('mousedown', removeHint);
-      sliderTrack.removeEventListener('touchstart', removeHint);
+    const removeSwipeHint = () => {
+      if (swipeHint) {
+        swipeHint.classList.remove('hint-active');
+      }
+      sliderContainer.removeEventListener('mousedown', removeSwipeHint);
+      sliderContainer.removeEventListener('touchstart', removeSwipeHint);
     };
-    sliderTrack.addEventListener('mousedown', removeHint);
-    sliderTrack.addEventListener('touchstart', removeHint);
+    sliderContainer.addEventListener('mousedown', removeSwipeHint);
+    sliderContainer.addEventListener('touchstart', removeSwipeHint);
     
     setTimeout(() => {
-      sliderTrack.classList.remove('hint-active');
-    }, 1200);
+      if (swipeHint) {
+        swipeHint.classList.remove('hint-active');
+      }
+    }, 2500);
   };
 
   const closeLightbox = () => {
@@ -624,4 +738,144 @@ function initMobileHint() {
     window.addEventListener('touchstart', dismissMobileHint, { passive: true });
     window.addEventListener('mousedown', dismissMobileHint, { passive: true });
   }
+}
+
+
+
+// --- CASCADE TEXT REVEAL ANIMATION ---
+function initCascadeText() {
+  const targets = document.querySelectorAll('.nav-link, .nav-brand, .nav-socials a, .get-in-touch-column .column-list a, .contact-overlay-email');
+  
+  targets.forEach(target => {
+    if (target.querySelector('.cascade-line')) return;
+    
+    const text = target.textContent.trim();
+    if (!text) return;
+    
+    // Clear text content
+    target.textContent = '';
+    
+    // Create cascade container
+    const lineSpan = document.createElement('span');
+    lineSpan.className = 'cascade-line';
+    
+    // Parse into graphemes (fallback to character split if Segmenter is not supported)
+    let chars = [];
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+      const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+      chars = Array.from(segmenter.segment(text), (s) => s.segment);
+    } else {
+      chars = [...text];
+    }
+    
+    // Wrap each char in a transition delayed span
+    chars.forEach((char, index) => {
+      const charSpan = document.createElement('span');
+      charSpan.className = 'cascade-char';
+      charSpan.textContent = char === ' ' ? '\u00A0' : char;
+      charSpan.style.transitionDelay = `${index * 22}ms`;
+      lineSpan.appendChild(charSpan);
+    });
+    
+    target.appendChild(lineSpan);
+    target.classList.add('cascade-text');
+  });
+}
+
+// --- CONTACT OVERLAY CLIPBOARD HELPER ---
+function initContactClipboard() {
+  const emailLink = document.querySelector('.contact-overlay-email');
+  if (!emailLink) return;
+
+  const copyToClipboardFallback = (text) => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.top = '0';
+    textarea.style.left = '0';
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    try {
+      document.execCommand('copy');
+    } catch (err) {
+      console.error('Fallback copy failed', err);
+    }
+    document.body.removeChild(textarea);
+  };
+
+  emailLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    const emailStr = '9postersofficial@gmail.com';
+
+    const handleCopySuccess = () => {
+      const updateCascadeText = (el, newText) => {
+        const line = el.querySelector('.cascade-line');
+        if (!line) return;
+        line.innerHTML = '';
+        
+        let chars = [];
+        if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+          const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+          chars = Array.from(segmenter.segment(newText), (s) => s.segment);
+        } else {
+          chars = [...newText];
+        }
+        
+        chars.forEach((char, index) => {
+          const charSpan = document.createElement('span');
+          charSpan.className = 'cascade-char';
+          charSpan.textContent = char === ' ' ? '\u00A0' : char;
+          charSpan.style.transitionDelay = `${index * 15}ms`;
+          line.appendChild(charSpan);
+        });
+      };
+
+      // Update text to show copied state
+      updateCascadeText(emailLink, '( Copied to clipboard )');
+      emailLink.style.pointerEvents = 'none';
+
+      // Revert after 2 seconds
+      setTimeout(() => {
+        updateCascadeText(emailLink, '( 9postersofficial@gmail.com )');
+        emailLink.style.pointerEvents = 'auto';
+      }, 2000);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(emailStr).then(handleCopySuccess).catch(() => {
+        copyToClipboardFallback(emailStr);
+        handleCopySuccess();
+      });
+    } else {
+      copyToClipboardFallback(emailStr);
+      handleCopySuccess();
+    }
+  });
+}
+
+// --- SCROLL ANIMATIONS FOR WORK GRID ---
+function initScrollAnimations() {
+  const cards = document.querySelectorAll('.work-project-card');
+  if (cards.length === 0) return;
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15
+  };
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  cards.forEach(card => {
+    observer.observe(card);
+  });
 }
