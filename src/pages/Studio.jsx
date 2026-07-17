@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 
 const clientLogos = [
-  { src: '/public/client logos/CanvasPeople.png', alt: 'Canvas People' },
-  { src: '/public/client logos/Reva.png', alt: 'Reva' },
-  { src: '/public/client logos/Mojcabs.png', alt: 'Mojcabs' },
-  { src: '/public/client logos/Carvew.png', alt: 'Carvew' },
-  { src: '/public/client logos/CabCircle.png', alt: 'Cab Circle' },
-  { src: '/public/client logos/Gearage.png', alt: 'Gearage' },
-  { src: '/public/client logos/Prasang.png', alt: 'Prasang' },
-  { src: '/public/client logos/Tsg Solutions.png', alt: 'Tsg Solutions' }
+  { src: '/client logos/CanvasPeople.png', alt: 'Canvas People' },
+  { src: '/client logos/Reva.png', alt: 'Reva' },
+  { src: '/client logos/Mojcabs.png', alt: 'Mojcabs' },
+  { src: '/client logos/Carvew.png', alt: 'Carvew' },
+  { src: '/client logos/CabCircle.png', alt: 'Cab Circle' },
+  { src: '/client logos/Gearage.png', alt: 'Gearage' },
+  { src: '/client logos/Prasang.png', alt: 'Prasang' },
+  { src: '/client logos/Tsg Solutions.png', alt: 'Tsg Solutions' }
 ];
 
 const services = [
@@ -34,7 +34,7 @@ export default function Studio() {
       <div className="studio-content">
         <header className="studio-hero">
           <div className="studio-hero-image-wrapper mobile-only-banner">
-            <img src="/public/profile & bg/studio_banner.jpg" className="studio-hero-img" alt="Studio Banner" />
+            <img src="/profile & bg/studio_banner.jpg" className="studio-hero-img" alt="Studio Banner" />
           </div>
           <div className="studio-hero-text">
             <h1 className="hero-title">
@@ -47,7 +47,7 @@ export default function Studio() {
             </p>
           </div>
           <div className="studio-hero-image-wrapper desktop-only-banner">
-            <img src="/public/profile & bg/studio_banner.jpg" className="studio-hero-img" alt="Studio Banner" />
+            <img src="/profile & bg/studio_banner.jpg" className="studio-hero-img" alt="Studio Banner" />
           </div>
         </header>
 

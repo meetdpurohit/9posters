@@ -1,16 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-
-const posterDescriptions = [
-  "A composition that explores isolation and the emotional weight of anticipation, using scale and negative space to emphasize the distance between an individual and their destination.",
-  "An expressive portrait that combines vibrant color, geometric elements, and movement to capture confidence, individuality, and contemporary culture.",
-  "An experimental study of beauty and distortion, where intense color treatments transform a familiar face into an almost surreal visual experience.",
-  "An abstract exploration of how reality changes through perspective, blending photography and graphic elements to question what is seen and what is interpreted.",
-  "A typographic portrait examining identity and masculinity, using contrast and repetition to communicate strength, complexity, and introspection.",
-  "A commemorative poster that visualizes transformation and intensity, symbolizing the energy, challenges, and moments that defined a significant period.",
-  "An investigation into uniqueness and individuality, where organic forms and layered textures create an object that feels both familiar and impossible to replicate.",
-  "A fragmented portrait that studies the relationship between identity and memory, revealing how different layers of self coexist within a single composition.",
-  "A dynamic composition centered on ideas and ambition, portraying the human drive to transform imagination into opportunity."
-];
+import { posters } from '../config/posters';
 
 export default function Lightbox({ posterNum, onClose }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -50,9 +39,10 @@ export default function Lightbox({ posterNum, onClose }) {
 
   if (!posterNum) return null;
 
-  const desc = posterDescriptions[posterNum - 1] || "A CREATIVE EXPLORATION OF COMPOSITION, TYPOGRAPHY AND COLOUR.";
-  const img1 = `/public/posters hover and preview/Poster ${posterNum}-1.png`;
-  const img2 = `/public/posters hover and preview/Poster ${posterNum}.png`;
+  const posterData = posters.find(p => p.id === posterNum) || {};
+  const desc = posterData.description || "A CREATIVE EXPLORATION OF COMPOSITION, TYPOGRAPHY AND COLOUR.";
+  const img1 = posterData.images?.mockup || `/posters hover and preview/Poster ${posterNum}-1.png`;
+  const img2 = posterData.images?.artwork || `/posters hover and preview/Poster ${posterNum}.png`;
 
   const getEventX = (e) => (e.clientX !== undefined ? e.clientX : e.touches[0].clientX);
   const getEventY = (e) => (e.clientY !== undefined ? e.clientY : e.touches[0].clientY);

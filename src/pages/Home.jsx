@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { posters } from '../config/posters';
 
 export default function Home({ onOpenLightbox, isFrozen }) {
   const viewportRef = useRef(null);
@@ -249,6 +250,7 @@ export default function Home({ onOpenLightbox, isFrozen }) {
   // Individual tile component to manage color active classes on touch
   const GridTile = ({ col, row, posterNum }) => {
     const [isTouchActive, setIsTouchActive] = useState(false);
+    const posterData = posters.find(p => p.id === posterNum) || {};
 
     const handleTileClick = () => {
       if (stateRef.current.dragDistance < 5) {
@@ -276,14 +278,14 @@ export default function Home({ onOpenLightbox, isFrozen }) {
         >
           <img
             className="tile-img bw"
-            src={`/public/posters b&w/Poster ${posterNum}.png`}
-            alt={`Poster ${posterNum} Black & White`}
+            src={posterData.images?.bw || `/posters b&w/Poster ${posterNum}.png`}
+            alt={`${posterData.title || `Poster ${posterNum}`} Black & White`}
             loading="lazy"
           />
           <img
             className="tile-img color"
-            src={`/public/posters hover and preview/Poster ${posterNum}.png`}
-            alt={`Poster ${posterNum} Color`}
+            src={posterData.images?.color || `/posters hover and preview/Poster ${posterNum}.png`}
+            alt={`${posterData.title || `Poster ${posterNum}`} Color`}
             loading="lazy"
           />
         </div>

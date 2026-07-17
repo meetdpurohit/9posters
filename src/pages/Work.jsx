@@ -5,7 +5,7 @@ const projects = [
     title: 'Canvaspeople',
     category: 'Rebranding',
     year: '2023',
-    imgSrc: '/public/works/Canvaspeople - Rebranding - 2023.gif',
+    imgSrc: '/works/Canvaspeople - Rebranding - 2023.gif',
     href: 'https://www.behance.net/gallery/223555795/CanvasPeople',
     layoutClass: 'card-left-large'
   },
@@ -13,7 +13,7 @@ const projects = [
     title: 'Reva Consultancy',
     category: 'Rebranding',
     year: '2023',
-    imgSrc: '/public/works/Reva Consultancy - Rebranding - 2023.webp',
+    imgSrc: '/works/Reva Consultancy - Rebranding - 2023.webp',
     href: 'https://www.behance.net/gallery/190235405/Reva-Consultancy-Rebranding',
     layoutClass: 'card-right-small'
   },
@@ -21,7 +21,7 @@ const projects = [
     title: 'Lyfe',
     category: 'Branding',
     year: '2021',
-    imgSrc: '/public/works/Lyfe - Branding - 2021.jpeg',
+    imgSrc: '/works/Lyfe - Branding - 2021.jpeg',
     href: 'https://www.behance.net/gallery/115922687/Lyfe-Branding',
     layoutClass: 'card-full'
   },
@@ -29,7 +29,7 @@ const projects = [
     title: 'Furban Carper',
     category: 'Branding',
     year: '2021',
-    imgSrc: '/public/works/Furban Carper - Branding - 2021.webp',
+    imgSrc: '/works/Furban Carper - Branding - 2021.webp',
     href: 'https://www.behance.net/gallery/118234287/Furban-Carper-Branding',
     layoutClass: 'card-left-small'
   },
@@ -37,7 +37,7 @@ const projects = [
     title: 'Lykra',
     category: 'Branding',
     year: '2021',
-    imgSrc: '/public/works/Lykra - Branding - 2021.webp',
+    imgSrc: '/works/Lykra - Branding - 2021.webp',
     href: 'https://www.behance.net/gallery/115921951/Lykra-Branding',
     layoutClass: 'card-right-large'
   },
@@ -45,7 +45,7 @@ const projects = [
     title: 'Mojcabs',
     category: 'Branding',
     year: '2019',
-    imgSrc: '/public/works/Mojcabs - Branding - 2019.jpg',
+    imgSrc: '/works/Mojcabs - Branding - 2019.jpg',
     href: 'https://www.behance.net/gallery/115921127/Mojcabs-Branding',
     layoutClass: 'card-full'
   }
