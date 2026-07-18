@@ -1,11 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import canvaspeopleImg from '../assets/works/Canvaspeople - Rebranding - 2023.gif';
+import revaImg from '../assets/works/Reva Consultancy - Rebranding - 2023.webp?w=1000&format=jpg';
+import lyfeImg from '../assets/works/Lyfe - Branding - 2021.jpeg?w=1200&format=jpg';
+import furbanImg from '../assets/works/Furban Carper - Branding - 2021.webp?w=800&format=jpg';
+import lykraImg from '../assets/works/Lykra - Branding - 2021.webp?w=1000&format=jpg';
+import mojcabsImg from '../assets/works/Mojcabs - Branding - 2019.jpg?w=1200&format=jpg';
+
 const projects = [
   {
     title: 'Canvaspeople',
     category: 'Rebranding',
     year: '2023',
-    imgSrc: '/works/Canvaspeople - Rebranding - 2023.gif',
+    imgSrc: canvaspeopleImg,
     href: 'https://www.behance.net/gallery/223555795/CanvasPeople',
     layoutClass: 'card-left-large'
   },
@@ -13,7 +20,7 @@ const projects = [
     title: 'Reva Consultancy',
     category: 'Rebranding',
     year: '2023',
-    imgSrc: '/works/Reva Consultancy - Rebranding - 2023.webp',
+    imgSrc: revaImg,
     href: 'https://www.behance.net/gallery/190235405/Reva-Consultancy-Rebranding',
     layoutClass: 'card-right-small'
   },
@@ -21,7 +28,7 @@ const projects = [
     title: 'Lyfe',
     category: 'Branding',
     year: '2021',
-    imgSrc: '/works/Lyfe - Branding - 2021.jpeg',
+    imgSrc: lyfeImg,
     href: 'https://www.behance.net/gallery/115922687/Lyfe-Branding',
     layoutClass: 'card-full'
   },
@@ -29,7 +36,7 @@ const projects = [
     title: 'Furban Carper',
     category: 'Branding',
     year: '2021',
-    imgSrc: '/works/Furban Carper - Branding - 2021.webp',
+    imgSrc: furbanImg,
     href: 'https://www.behance.net/gallery/118234287/Furban-Carper-Branding',
     layoutClass: 'card-left-small'
   },
@@ -37,7 +44,7 @@ const projects = [
     title: 'Lykra',
     category: 'Branding',
     year: '2021',
-    imgSrc: '/works/Lykra - Branding - 2021.webp',
+    imgSrc: lykraImg,
     href: 'https://www.behance.net/gallery/115921951/Lykra-Branding',
     layoutClass: 'card-right-large'
   },
@@ -45,7 +52,7 @@ const projects = [
     title: 'Mojcabs',
     category: 'Branding',
     year: '2019',
-    imgSrc: '/works/Mojcabs - Branding - 2019.jpg',
+    imgSrc: mojcabsImg,
     href: 'https://www.behance.net/gallery/115921127/Mojcabs-Branding',
     layoutClass: 'card-full'
   }

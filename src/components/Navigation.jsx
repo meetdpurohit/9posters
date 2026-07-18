@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CascadeText from './CascadeText';
+import logoImg from '../assets/9posters logo icon/9Posters.png?w=100&format=png';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -62,7 +63,7 @@ export default function Navigation() {
         style={{ display: isOpen ? 'flex' : 'none' }}
       >
         <img
-          src="/9posters logo icon/9Posters.png"
+          src={logoImg}
           className="nav-logo-icon"
           alt="9POSTERS Icon"
         />

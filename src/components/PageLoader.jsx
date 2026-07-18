@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { posters } from '../config/posters';
+import logoImg from '../assets/9posters logo icon/9Posters.png?w=100&format=png';
 
 export default function PageLoader() {
   const location = useLocation();
@@ -17,10 +19,10 @@ export default function PageLoader() {
 
     // Preload poster assets
     const posterAssets = [];
-    for (let i = 1; i <= 9; i++) {
-      posterAssets.push(`/posters b&w/Poster ${i}.png`);
-      posterAssets.push(`/posters hover and preview/Poster ${i}.png`);
-    }
+    posters.forEach((poster) => {
+      if (poster.images.bw) posterAssets.push(poster.images.bw);
+      if (poster.images.color) posterAssets.push(poster.images.color);
+    });
 
     let loadedCount = 0;
     const totalAssets = posterAssets.length;
@@ -68,7 +70,7 @@ export default function PageLoader() {
 
   return (
     <div id="page-loader" className={isFadingOut ? 'fade-out' : ''}>
-      <img src="/9posters logo icon/9Posters.png" alt="Loading..." className="loader-logo" />
+      <img src={logoImg} alt="Loading..." className="loader-logo" />
       <div className="loader-text">9POSTERS</div>
     </div>
   );

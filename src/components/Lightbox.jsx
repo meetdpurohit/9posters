@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { posters } from '../config/posters';
+import logoImg from '../assets/9posters logo icon/9Posters.png?w=100&format=png';
 
 export default function Lightbox({ posterNum, onClose }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -41,8 +42,8 @@ export default function Lightbox({ posterNum, onClose }) {
 
   const posterData = posters.find(p => p.id === posterNum) || {};
   const desc = posterData.description || "A CREATIVE EXPLORATION OF COMPOSITION, TYPOGRAPHY AND COLOUR.";
-  const img1 = posterData.images?.mockup || `/posters hover and preview/Poster ${posterNum}-1.png`;
-  const img2 = posterData.images?.artwork || `/posters hover and preview/Poster ${posterNum}.png`;
+  const img1 = posterData.images?.mockup;
+  const img2 = posterData.images?.artwork;
 
   const getEventX = (e) => (e.clientX !== undefined ? e.clientX : e.touches[0].clientX);
   const getEventY = (e) => (e.clientY !== undefined ? e.clientY : e.touches[0].clientY);
@@ -179,7 +180,7 @@ export default function Lightbox({ posterNum, onClose }) {
 
         <div className="lightbox-footer">
           <div className="lightbox-desc" id="lightbox-desc">{desc}</div>
-          <img className="lightbox-footer-logo" src="/9posters logo icon/9Posters.png" alt="9POSTERS" />
+          <img className="lightbox-footer-logo" src={logoImg} alt="9POSTERS" />
         </div>
       </div>
     </div>

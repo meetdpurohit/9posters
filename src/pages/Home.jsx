@@ -251,13 +251,13 @@ export default function Home({ onOpenLightbox, isFrozen }) {
         >
           <img
             className="tile-img bw"
-            src={posterData.images?.bw || `/posters b&w/Poster ${posterNum}.png`}
+            src={posterData.images?.bw}
             alt={`${posterData.title || `Poster ${posterNum}`} Black & White`}
             loading="lazy"
           />
           <img
             className="tile-img color"
-            src={posterData.images?.color || `/posters hover and preview/Poster ${posterNum}.png`}
+            src={posterData.images?.color}
             alt={`${posterData.title || `Poster ${posterNum}`} Color`}
             loading="lazy"
           />

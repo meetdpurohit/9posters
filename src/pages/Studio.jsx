@@ -1,14 +1,21 @@
 import React, { useState } from 'react';
+import studioBannerImg from '../assets/profile & bg/studio_banner.jpg?w=1200&format=jpg';
+
+const clientLogosGlob = import.meta.glob('../assets/client logos/*.png', {
+  query: '?w=200&format=png',
+  import: 'default',
+  eager: true
+});
 
 const clientLogos = [
-  { src: '/client logos/CanvasPeople.png', alt: 'Canvas People' },
-  { src: '/client logos/Reva.png', alt: 'Reva' },
-  { src: '/client logos/Mojcabs.png', alt: 'Mojcabs' },
-  { src: '/client logos/Carvew.png', alt: 'Carvew' },
-  { src: '/client logos/CabCircle.png', alt: 'Cab Circle' },
-  { src: '/client logos/Gearage.png', alt: 'Gearage' },
-  { src: '/client logos/Prasang.png', alt: 'Prasang' },
-  { src: '/client logos/Tsg Solutions.png', alt: 'Tsg Solutions' }
+  { src: clientLogosGlob['../assets/client logos/CanvasPeople.png'], alt: 'Canvas People' },
+  { src: clientLogosGlob['../assets/client logos/Reva.png'], alt: 'Reva' },
+  { src: clientLogosGlob['../assets/client logos/Mojcabs.png'], alt: 'Mojcabs' },
+  { src: clientLogosGlob['../assets/client logos/Carvew.png'], alt: 'Carvew' },
+  { src: clientLogosGlob['../assets/client logos/CabCircle.png'], alt: 'Cab Circle' },
+  { src: clientLogosGlob['../assets/client logos/Gearage.png'], alt: 'Gearage' },
+  { src: clientLogosGlob['../assets/client logos/Prasang.png'], alt: 'Prasang' },
+  { src: clientLogosGlob['../assets/client logos/Tsg Solutions.png'], alt: 'Tsg Solutions' }
 ];
 
 const services = [
@@ -34,7 +41,7 @@ export default function Studio() {
       <div className="studio-content">
         <header className="studio-hero">
           <div className="studio-hero-image-wrapper mobile-only-banner">
-            <img src="/profile & bg/studio_banner.jpg" className="studio-hero-img" alt="Studio Banner" />
+            <img src={studioBannerImg} className="studio-hero-img" alt="Studio Banner" />
           </div>
           <div className="studio-hero-text">
             <h1 className="hero-title">
@@ -47,7 +54,7 @@ export default function Studio() {
             </p>
           </div>
           <div className="studio-hero-image-wrapper desktop-only-banner">
-            <img src="/profile & bg/studio_banner.jpg" className="studio-hero-img" alt="Studio Banner" />
+            <img src={studioBannerImg} className="studio-hero-img" alt="Studio Banner" />
           </div>
         </header>
 
