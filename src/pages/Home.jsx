@@ -267,27 +267,35 @@ export default function Home({ onOpenLightbox, isFrozen }) {
   };
 
   return (
-    <div id="homepage-view" className="view active-view" style={{ overflow: 'hidden' }}>
-      <div
-        className="canvas-viewport"
-        id="canvas-viewport"
-        ref={viewportRef}
-      >
+    <>
+      {posters.map((p) => (
+        <React.Fragment key={p.id}>
+          {p.images.mockup && <link rel="prefetch" href={p.images.mockup} as="image" />}
+          {p.images.artwork && <link rel="prefetch" href={p.images.artwork} as="image" />}
+        </React.Fragment>
+      ))}
+      <div id="homepage-view" className="view active-view" style={{ overflow: 'hidden' }}>
         <div
-          className="canvas-container"
-          id="canvas-container"
-          ref={containerRef}
+          className="canvas-viewport"
+          id="canvas-viewport"
+          ref={viewportRef}
         >
-          {tiles.map((tile) => (
-            <GridTile
-              key={tile.key}
-              col={tile.col}
-              row={tile.row}
-              posterNum={tile.posterNum}
-            />
-          ))}
+          <div
+            className="canvas-container"
+            id="canvas-container"
+            ref={containerRef}
+          >
+            {tiles.map((tile) => (
+              <GridTile
+                key={tile.key}
+                col={tile.col}
+                row={tile.row}
+                posterNum={tile.posterNum}
+              />
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
