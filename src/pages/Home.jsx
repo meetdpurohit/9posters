@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { posters } from '../config/posters';
+import PageLoader from '../components/PageLoader';
+import CursorTag from '../components/CursorTag';
+import MobileHint from '../components/MobileHint';
 
 export default function Home({ onOpenLightbox, isFrozen }) {
   const viewportRef = useRef(null);
@@ -14,6 +18,20 @@ export default function Home({ onOpenLightbox, isFrozen }) {
     maxRow: 0,
     tileSize: 0,
   });
+
+  // Lock scroll bar on the homepage, restore it on unmount
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    document.body.style.height = '100vh';
+    
+    // Smooth scrolling window resets on mount/homepage loading
+    window.scrollTo(0, 0);
+
+    return () => {
+      document.body.style.overflow = 'auto';
+      document.body.style.height = 'auto';
+    };
+  }, []);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -266,14 +284,28 @@ export default function Home({ onOpenLightbox, isFrozen }) {
     );
   };
 
+  const portalTarget = document.getElementById('homepage-portal-target');
+
   return (
     <>
+      {/* Low-priority background prefetching of dialog images */}
       {posters.map((p) => (
         <React.Fragment key={p.id}>
           {p.images.mockup && <link rel="prefetch" href={p.images.mockup} as="image" />}
           {p.images.artwork && <link rel="prefetch" href={p.images.artwork} as="image" />}
         </React.Fragment>
       ))}
+
+      {/* Render homepage specific background items via React Portal */}
+      {portalTarget && createPortal(
+        <>
+          <PageLoader />
+          <CursorTag />
+          <MobileHint />
+        </>,
+        portalTarget
+      )}
+
       <div id="homepage-view" className="view active-view" style={{ overflow: 'hidden' }}>
         <div
           className="canvas-viewport"

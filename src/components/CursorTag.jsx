@@ -1,17 +1,13 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
 
 export default function CursorTag() {
-  const location = useLocation();
   const [isVisible, setIsVisible] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const tagRef = useRef(null);
 
-  const isHomepage = location.pathname === '/' || location.pathname === '/contact';
-
   useEffect(() => {
-    // If not homepage or already interacted, hide
-    if (!isHomepage || hasInteracted) {
+    // If already interacted, hide
+    if (hasInteracted) {
       setIsVisible(false);
       return;
     }
@@ -41,9 +37,9 @@ export default function CursorTag() {
       window.removeEventListener('wheel', dismissTag);
       window.removeEventListener('touchstart', dismissTag);
     };
-  }, [isHomepage, hasInteracted]);
+  }, [hasInteracted]);
 
-  if (!isHomepage || hasInteracted || !isVisible) return null;
+  if (hasInteracted || !isVisible) return null;
 
   return (
     <div

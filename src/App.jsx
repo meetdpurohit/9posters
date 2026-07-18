@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import PageLoader from './components/PageLoader';
-import CursorTag from './components/CursorTag';
-import MobileHint from './components/MobileHint';
 import Navigation from './components/Navigation';
 import Lightbox from './components/Lightbox';
 import ContactOverlay from './components/ContactOverlay';
@@ -14,20 +11,6 @@ export default function App() {
   const location = useLocation();
   const [lightboxPoster, setLightboxPoster] = useState(null);
 
-  // Synchronize document scroll state based on current route
-  useEffect(() => {
-    const isHomepage = location.pathname === '/' || location.pathname === '/contact';
-    if (isHomepage) {
-      document.body.style.overflow = 'hidden';
-      document.body.style.height = '100vh';
-    } else {
-      document.body.style.overflow = 'auto';
-      document.body.style.height = 'auto';
-    }
-    // Smooth scrolling window resets on route change
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
-
   const openLightbox = (posterNum) => {
     setLightboxPoster(posterNum);
   };
@@ -38,10 +21,8 @@ export default function App() {
 
   return (
     <>
-      {/* Global Background UI elements */}
-      <PageLoader />
-      <CursorTag />
-      <MobileHint />
+      {/* Portal placeholder for Homepage specific assets */}
+      <div id="homepage-portal-target"></div>
 
       {/* Primary Page views */}
       <Routes>

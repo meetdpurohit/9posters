@@ -1,22 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { posters } from '../config/posters';
 import logoImg from '../assets/9posters logo icon/9Posters.png?w=100&format=png';
 
 export default function PageLoader() {
-  const location = useLocation();
   const [isVisible, setIsVisible] = useState(true);
   const [isFadingOut, setIsFadingOut] = useState(false);
 
   useEffect(() => {
-    const isHomepage = location.pathname === '/' || location.pathname === '/contact';
-
-    // If we bypass the homepage, hide the loader immediately
-    if (!isHomepage) {
-      setIsVisible(false);
-      return;
-    }
-
     // Preload poster assets
     const posterAssets = [];
     posters.forEach((poster) => {
