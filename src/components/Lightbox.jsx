@@ -14,6 +14,9 @@ export default function Lightbox({ posterNum, onClose }) {
   useEffect(() => {
     if (!posterNum) return;
 
+    // Reset slide to the first image when opened
+    setCurrentSlide(0);
+
     // Lock scrolling
     document.body.style.overflow = 'hidden';
 
