@@ -62,7 +62,7 @@ export default function Navigation() {
         style={{ display: isOpen ? 'flex' : 'none' }}
       >
         <img
-          src="/public/9posters logo icon/9Posters.png"
+          src="/9posters logo icon/9Posters.png"
           className="nav-logo-icon"
           alt="9POSTERS Icon"
         />

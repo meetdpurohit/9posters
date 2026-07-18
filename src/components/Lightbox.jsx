@@ -179,7 +179,7 @@ export default function Lightbox({ posterNum, onClose }) {
 
         <div className="lightbox-footer">
           <div className="lightbox-desc" id="lightbox-desc">{desc}</div>
-          <img className="lightbox-footer-logo" src="/public/9posters logo icon/9Posters.png" alt="9POSTERS" />
+          <img className="lightbox-footer-logo" src="/9posters logo icon/9Posters.png" alt="9POSTERS" />
         </div>
       </div>
     </div>

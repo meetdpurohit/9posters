@@ -18,8 +18,8 @@ export default function PageLoader() {
     // Preload poster assets
     const posterAssets = [];
     for (let i = 1; i <= 9; i++) {
-      posterAssets.push(`/public/posters b&w/Poster ${i}.png`);
-      posterAssets.push(`/public/posters hover and preview/Poster ${i}.png`);
+      posterAssets.push(`/posters b&w/Poster ${i}.png`);
+      posterAssets.push(`/posters hover and preview/Poster ${i}.png`);
     }
 
     let loadedCount = 0;
@@ -68,7 +68,7 @@ export default function PageLoader() {
 
   return (
     <div id="page-loader" className={isFadingOut ? 'fade-out' : ''}>
-      <img src="/public/9posters logo icon/9Posters.png" alt="Loading..." className="loader-logo" />
+      <img src="/9posters logo icon/9Posters.png" alt="Loading..." className="loader-logo" />
       <div className="loader-text">9POSTERS</div>
     </div>
   );

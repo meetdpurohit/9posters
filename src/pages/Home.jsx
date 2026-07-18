@@ -4,22 +4,7 @@ import { posters } from '../config/posters';
 export default function Home({ onOpenLightbox, isFrozen }) {
   const viewportRef = useRef(null);
   const containerRef = useRef(null);
-
-  // Refs for high-performance physics variables
-  const stateRef = useRef({
-    offsetX: 0,
-    offsetY: 0,
-    vx: 0,
-    vy: 0,
-    isDragging: false,
-    startX: 0,
-    startY: 0,
-    lastX: 0,
-    lastY: 0,
-    dragDistance: 0,
-    tileSize: 0,
-    animationFrameId: null,
-  });
+  const dragDistanceRef = useRef(0);
 
   // React state to determine visible range of cols/rows
   const [gridRange, setGridRange] = useState({
@@ -30,89 +15,42 @@ export default function Home({ onOpenLightbox, isFrozen }) {
     tileSize: 0,
   });
 
-  // Calculate tile size and update grid boundaries
-  const updateTileSizeAndRange = () => {
-    const isMobile = window.innerWidth <= 768;
-    const size = isMobile ? window.innerWidth / 2 : window.innerWidth / 3;
-    stateRef.current.tileSize = size;
-
-    const { offsetX, offsetY } = stateRef.current;
-    const viewportW = window.innerWidth;
-    const viewportH = window.innerHeight;
-
-    const minCol = Math.floor(-offsetX / size) - 1;
-    const maxCol = Math.ceil((viewportW - offsetX) / size) + 1;
-    const minRow = Math.floor(-offsetY / size) - 1;
-    const maxRow = Math.ceil((viewportH - offsetY) / size) + 1;
-
-    setGridRange({
-      minCol,
-      maxCol,
-      minRow,
-      maxRow,
-      tileSize: size,
-    });
-  };
-
-  // Render loop for inertia and layout updates
   useEffect(() => {
-    const state = stateRef.current;
+    const viewport = viewportRef.current;
+    const container = containerRef.current;
+    if (!viewport || !container) return;
 
-    const loop = () => {
-      if (isFrozen) {
-        state.vx = 0;
-        state.vy = 0;
-        state.animationFrameId = null;
-        return;
-      }
+    // High-performance physics variables as closure variables (matching app.js)
+    let offsetX = 0;
+    let offsetY = 0;
+    let vx = 0;
+    let vy = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let dragDistance = 0;
+    let tileSize = 0;
+    let animationFrameId = null;
 
-      if (state.isDragging) {
-        // Render position directly
-        if (containerRef.current) {
-          containerRef.current.style.transform = `translate3d(${state.offsetX}px, ${state.offsetY}px, 0)`;
-        }
-        updateGridRangeOnly();
-        state.animationFrameId = requestAnimationFrame(loop);
-        return;
-      }
-
-      // Inertia decay
-      state.offsetX += state.vx;
-      state.offsetY += state.vy;
-      state.vx *= 0.95;
-      state.vy *= 0.95;
-
-      if (containerRef.current) {
-        containerRef.current.style.transform = `translate3d(${state.offsetX}px, ${state.offsetY}px, 0)`;
-      }
-
-      updateGridRangeOnly();
-
-      if (Math.abs(state.vx) > 0.05 || Math.abs(state.vy) > 0.05) {
-        state.animationFrameId = requestAnimationFrame(loop);
-      } else {
-        state.vx = 0;
-        state.vy = 0;
-        state.animationFrameId = null;
-      }
+    const updateTileSize = () => {
+      const isMobile = window.innerWidth <= 768;
+      tileSize = isMobile ? window.innerWidth / 2 : window.innerWidth / 3;
+      updateGridRange();
     };
 
-    const startAnimation = () => {
-      if (!state.animationFrameId) {
-        state.animationFrameId = requestAnimationFrame(loop);
-      }
-    };
+    const updateGridRange = () => {
+      // Directly translate the container in DOM for maximum performance
+      container.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
 
-    const updateGridRangeOnly = () => {
-      const size = state.tileSize;
-      if (!size) return;
       const viewportW = window.innerWidth;
       const viewportH = window.innerHeight;
 
-      const minCol = Math.floor(-state.offsetX / size) - 1;
-      const maxCol = Math.ceil((viewportW - state.offsetX) / size) + 1;
-      const minRow = Math.floor(-state.offsetY / size) - 1;
-      const maxRow = Math.ceil((viewportH - state.offsetY) / size) + 1;
+      const minCol = Math.floor(-offsetX / tileSize) - 1;
+      const maxCol = Math.ceil((viewportW - offsetX) / tileSize) + 1;
+      const minRow = Math.floor(-offsetY / tileSize) - 1;
+      const maxRow = Math.ceil((viewportH - offsetY) / tileSize) + 1;
 
       setGridRange((prev) => {
         if (
@@ -120,78 +58,86 @@ export default function Home({ onOpenLightbox, isFrozen }) {
           prev.maxCol !== maxCol ||
           prev.minRow !== minRow ||
           prev.maxRow !== maxRow ||
-          prev.tileSize !== size
+          prev.tileSize !== tileSize
         ) {
-          return { minCol, maxCol, minRow, maxRow, tileSize: size };
+          return { minCol, maxCol, minRow, maxRow, tileSize };
         }
         return prev;
       });
     };
 
-    state.startAnimation = startAnimation;
+    const loop = () => {
+      if (isDragging) {
+        updateGridRange();
+        animationFrameId = requestAnimationFrame(loop);
+        return;
+      }
 
-    window.addEventListener('resize', updateTileSizeAndRange);
-    updateTileSizeAndRange();
+      // Apply inertia decay
+      offsetX += vx;
+      offsetY += vy;
+      vx *= 0.95;
+      vy *= 0.95;
 
-    // Trigger initial loop
-    startAnimation();
+      updateGridRange();
 
-    return () => {
-      window.removeEventListener('resize', updateTileSizeAndRange);
-      if (state.animationFrameId) {
-        cancelAnimationFrame(state.animationFrameId);
+      if (Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05) {
+        animationFrameId = requestAnimationFrame(loop);
+      } else {
+        vx = 0;
+        vy = 0;
+        animationFrameId = null;
       }
     };
-  }, [isFrozen]);
 
-  // Handle Drag Start
-  const onDragStart = (clientX, clientY) => {
-    if (isFrozen) return;
-    const state = stateRef.current;
-    state.isDragging = true;
-    state.startX = clientX;
-    state.startY = clientY;
-    state.lastX = clientX;
-    state.lastY = clientY;
-    state.dragDistance = 0;
-    state.vx = 0;
-    state.vy = 0;
-    if (state.startAnimation) {
-      state.startAnimation();
-    }
-  };
+    const startAnimation = () => {
+      if (!animationFrameId) {
+        animationFrameId = requestAnimationFrame(loop);
+      }
+    };
 
-  // Handle Drag Move
-  const onDragMove = (clientX, clientY) => {
-    const state = stateRef.current;
-    if (!state.isDragging) return;
+    const onDragStart = (clientX, clientY) => {
+      if (isFrozen) return;
+      isDragging = true;
+      startX = clientX;
+      startY = clientY;
+      lastX = clientX;
+      lastY = clientY;
+      dragDistance = 0;
+      dragDistanceRef.current = 0;
+      vx = 0;
+      vy = 0;
+      startAnimation();
+    };
 
-    const dx = clientX - state.lastX;
-    const dy = clientY - state.lastY;
+    const onDragMove = (clientX, clientY) => {
+      if (!isDragging) return;
+      const dx = clientX - lastX;
+      const dy = clientY - lastY;
 
-    state.offsetX += dx;
-    state.offsetY += dy;
-    state.dragDistance += Math.sqrt(dx * dx + dy * dy);
+      offsetX += dx;
+      offsetY += dy;
+      dragDistance += Math.sqrt(dx * dx + dy * dy);
+      dragDistanceRef.current = dragDistance;
 
-    state.vx = state.vx * 0.3 + dx * 0.7;
-    state.vy = state.vy * 0.3 + dy * 0.7;
+      // EMA smoothing for velocity representation
+      vx = vx * 0.3 + dx * 0.7;
+      vy = vy * 0.3 + dy * 0.7;
 
-    state.lastX = clientX;
-    state.lastY = clientY;
-  };
+      lastX = clientX;
+      lastY = clientY;
+    };
 
-  // Handle Drag End
-  const onDragEnd = () => {
-    stateRef.current.isDragging = false;
-  };
+    const onDragEnd = () => {
+      isDragging = false;
+    };
 
-  // Interactive mouse events
-  const handleMouseDown = (e) => {
-    if (e.button !== 0) return; // Only capture left click
-    onDragStart(e.clientX, e.clientY);
-  };
+    // Event Handlers directly attached to DOM elements (matching app.js)
+    const handleMouseDown = (e) => {
+      if (e.button !== 0) return;
+      onDragStart(e.clientX, e.clientY);
+    };
 
-  useEffect(() => {
     const handleMouseMove = (e) => {
       onDragMove(e.clientX, e.clientY);
     };
@@ -200,42 +146,70 @@ export default function Home({ onOpenLightbox, isFrozen }) {
       onDragEnd();
     };
 
+    const handleTouchStart = (e) => {
+      if (e.touches.length > 1) return;
+      onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+    };
+
+    const handleTouchMove = (e) => {
+      if (e.touches.length > 0) {
+        onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    };
+
+    const handleTouchEnd = () => {
+      onDragEnd();
+    };
+
+    viewport.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseup', handleMouseUp);
 
+    viewport.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+
+    window.addEventListener('resize', updateTileSize);
+
+    // Initial setup
+    updateTileSize();
+
     return () => {
+      viewport.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
+
+      viewport.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchend', handleTouchEnd);
+
+      window.removeEventListener('resize', updateTileSize);
+
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
     };
-  }, []);
+  }, [isFrozen]);
 
-  // Touch handlers
-  const handleTouchStart = (e) => {
-    if (e.touches.length > 1) return;
-    onDragStart(e.touches[0].clientX, e.touches[0].clientY);
-  };
-
-  const handleTouchMove = (e) => {
-    if (e.touches.length > 0) {
-      onDragMove(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  };
-
-  const handleTouchEnd = () => {
-    onDragEnd();
-  };
-
-  // Build grid tile elements
+  // Build grid tile elements based on calculated boundaries
   const tiles = [];
   const { minCol, maxCol, minRow, maxRow, tileSize } = gridRange;
 
   if (tileSize > 0) {
+    const N = posters.length;
+    const W = 3; // Grid width in columns
+    const H = Math.ceil(N / W);
+
     for (let col = minCol; col <= maxCol; col++) {
       for (let row = minRow; row <= maxRow; row++) {
-        // Seamless pattern repeating
-        const colIdx = ((col % 3) + 3) % 3;
-        const rowIdx = ((row % 3) + 3) % 3;
-        const posterNum = colIdx + rowIdx * 3 + 1;
+        // Seamless pattern repeating for any number of posters N
+        const colIdx = ((col % W) + W) % W;
+        const rowIdx = ((row % H) + H) % H;
+        let index = colIdx + rowIdx * W;
+        if (index >= N) {
+          index = index % N;
+        }
+        const posterNum = posters[index]?.id || (index + 1);
 
         tiles.push({
           key: `${col}_${row}`,
@@ -247,13 +221,12 @@ export default function Home({ onOpenLightbox, isFrozen }) {
     }
   }
 
-  // Individual tile component to manage color active classes on touch
   const GridTile = ({ col, row, posterNum }) => {
     const [isTouchActive, setIsTouchActive] = useState(false);
     const posterData = posters.find(p => p.id === posterNum) || {};
 
     const handleTileClick = () => {
-      if (stateRef.current.dragDistance < 5) {
+      if (dragDistanceRef.current < 5) {
         onOpenLightbox(posterNum);
       }
     };
@@ -299,18 +272,11 @@ export default function Home({ onOpenLightbox, isFrozen }) {
         className="canvas-viewport"
         id="canvas-viewport"
         ref={viewportRef}
-        onMouseDown={handleMouseDown}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
       >
         <div
           className="canvas-container"
           id="canvas-container"
           ref={containerRef}
-          style={{
-            transform: `translate3d(${stateRef.current.offsetX}px, ${stateRef.current.offsetY}px, 0)`,
-          }}
         >
           {tiles.map((tile) => (
             <GridTile
