@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="LOGO" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 955.49 957.71">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+    </style>
+  </defs>
+  <g id="BLACK">
+    <g>
+      <path class="cls-1" d="M861.73,478.86c-8.6,503.6-757.69,503.52-766.22-.02,8.6-503.58,757.69-503.5,766.22.02Z"/>
+      <rect x="767.97" y="385.1" width="187.51" height="187.51" rx="6" ry="6" transform="translate(1340.65 -382.84) rotate(90)"/>
+      <rect x="681.23" y="632.33" width="187.51" height="187.51" rx="6" ry="6" transform="translate(1829.99 604.61) rotate(130.3)"/>
+      <rect x="451.4" y="757.54" width="187.51" height="187.51" rx="6" ry="6" transform="translate(1216.85 1606.76) rotate(170.99)"/>
+      <rect x="192.08" y="715.52" width="187.51" height="187.51" rx="6" ry="6" transform="translate(155.69 1657.63) rotate(-151.83)"/>
+      <rect x="23.47" y="516.45" width="187.51" height="187.51" rx="6" ry="6" transform="translate(-423.4 916.5) rotate(-108.66)"/>
+      <rect x="23.48" y="253.74" width="187.51" height="187.51" rx="6" ry="6" transform="translate(-249.51 347.37) rotate(-71.34)"/>
+      <rect x="192.09" y="54.67" width="187.51" height="187.51" rx="6" ry="6" transform="translate(-36.21 152.54) rotate(-28.17)"/>
+      <rect x="451.41" y="12.66" width="187.51" height="187.51" rx="6" ry="6" transform="translate(23.38 -84.04) rotate(9.01)"/>
+      <rect x="681.24" y="137.87" width="187.51" height="187.51" rx="6" ry="6" transform="translate(450.42 -509.27) rotate(49.7)"/>
+    </g>
+  </g>
+</svg>
